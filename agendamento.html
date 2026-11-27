@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento de Mentoria & Atendimento - Professor Janino</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Orbitron:wght@500;800&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../imagens/favicon.ico" type="image/x-icon">
+</head>
+<body class="cyber-celebration">
+
+    <div class="birthday-banner">
+        <span>⚡ Celebração Tech & Aprendizado ⚡</span>
+    </div>
+
+    <header>
+        <div class="container">
+            <div id="branding">
+                <img src="../imagens/logosem fundo.png" alt="Logo Professor Janino" class="logo birthday-glow">
+                <h1>Professor <span class="highlight">Janino</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../index.html#sobre">Sobre</a></li>
+                    <li><a href="../pronatec.html">Aulas</a></li>
+                    <li><a href="../index.html#materiais">Materiais</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="showcase-mini">
+        <div class="container">
+            <h2>Agendamento de Mentoria & Atendimento</h2>
+            <p>Selecione uma data disponível no calendário e reserve seu horário.</p>
+        </div>
+    </section>
+
+    <section class="container" style="padding: 40px 0;">
+
+        <!-- STEPPER / BARRA DE ETAPAS -->
+        <div class="stepper-card">
+            <div class="stepper-track">
+                <div class="step-item ativo" data-step-indicator="1">
+                    <div class="step-circle">1</div>
+                    <span class="step-label">Tipo</span>
+                </div>
+                <div class="step-item" data-step-indicator="2">
+                    <div class="step-circle">2</div>
+                    <span class="step-label">Data</span>
+                </div>
+                <div class="step-item" data-step-indicator="3">
+                    <div class="step-circle">3</div>
+                    <span class="step-label">Horário</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ETAPA 1: TIPO DE AGENDAMENTO -->
+        <div id="etapa-1" class="card etapa-painel">
+            <h3>1. Qual o tipo do agendamento?</h3>
+            <p class="subtitulo-etapa">Selecione a categoria para carregar as datas disponíveis.</p>
+
+            <div class="opcoes-tipo-grid" id="opcoes-tipo">
+                <!-- Preenchido via JS -->
+            </div>
+        </div>
+
+        <!-- ETAPA 2: ESCOLHER A DATA -->
+        <div id="etapa-2" class="card etapa-painel escondido">
+            <div class="etapa-topo">
+                <div>
+                    <h3>2. Selecione o Dia</h3>
+                    <p class="subtitulo-etapa">Tipo selecionado: <strong id="tipo-escolhido-label"></strong></p>
+                </div>
+                <button type="button" id="btn-voltar-etapa-1" class="button-card dark-btn">← Trocar Tipo</button>
+            </div>
+
+            <div class="calendario-container">
+                <div class="calendario-header">
+                    <button type="button" id="btn-mes-anterior" class="button-card dark-btn">&lt;</button>
+                    <h4 id="mes-ano-titulo">Mês / Ano</h4>
+                    <button type="button" id="btn-proximo-mes" class="button-card dark-btn">&gt;</button>
+                </div>
+
+                <div class="dias-semana">
+                    <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+                </div>
+
+                <div id="grid-dias" class="grid-dias">
+                    <!-- Dias preenchidos via JS -->
+                </div>
+
+                <div class="legenda-calendario">
+                    <span><i class="dot disponivel"></i> Data disponível</span>
+                    <span><i class="dot selecionado"></i> Selecionado</span>
+                    <span><i class="dot indisponivel"></i> Indisponível / Lotado</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ETAPA 3: ESCOLHER HORÁRIO E CONFIRMAR -->
+        <div id="etapa-3" class="card etapa-painel escondido">
+            <div class="etapa-topo">
+                <div>
+                    <h3>3. Escolha o Horário</h3>
+                    <p class="subtitulo-etapa">
+                        <span id="resumo-tipo-data" class="highlight-texto"></span>
+                    </p>
+                </div>
+                <button type="button" id="btn-voltar-etapa-2" class="button-card dark-btn">← Trocar Data</button>
+            </div>
+
+            <div class="periodo-label">☀️ MANHÃ (09:00 às 12:00 — de hora em hora)</div>
+            <div id="lista-horarios" class="grid-horarios">
+                <!-- Horários preenchidos via JS -->
+            </div>
+
+            <!-- Formulário de Dados do Aluno -->
+            <form id="form-agendamento" class="form-agendamento escondido">
+                <hr class="divisor-suave">
+                <h4>Finalizar Reserva: <span id="resumo-reserva" class="highlight-texto"></span></h4>
+
+                <input type="text" id="nome-aluno" placeholder="Seu Nome Completo" required>
+                <input type="text" id="turma-aluno" placeholder="Turma / Curso (Ex: Segurança da Informação)" required>
+                <input type="email" id="email-aluno" placeholder="Seu E-mail para contato" required>
+
+                <div class="botoes-container" style="margin-top: 12px;">
+                    <button type="submit" class="button-card birthday-btn">Confirmar Agendamento</button>
+                    <button type="button" id="btn-cancelar-horario" class="button-card dark-btn">Limpar Horário</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Mensagem de Confirmação -->
+        <div id="mensagem-feedback" class="mensagem-feedback"></div>
+
+    </section>
+
+    <footer>
+        <p>Professor Janino - Oficina do Corpo e Mente &copy; 2026</p>
+    </footer>
+
+    <script type="module" src="../script.js"></script>
+</body>
+</html>

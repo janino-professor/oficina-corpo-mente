@@ -347,7 +347,6 @@ footer {
 .popup-header h2 {
     font-family: 'Orbitron', sans-serif;
     font-size: 1.4rem;
-    color: var(--azul-ia-profundo);
 }
 
 .popup-destaque {
@@ -362,6 +361,66 @@ footer {
     color: var(--cinza-escuro);
     margin-bottom: 10px;
     line-height: 1.5;
+}
+
+/* Animação e Estilo de Alerta Piscando */
+@keyframes efeito-piscar {
+    0% { opacity: 1; }
+    50% { opacity: 0.2; }
+    100% { opacity: 1; }
+}
+
+.piscando {
+    color: #e60000;
+    font-weight: bold;
+    animation: efeito-piscar 1s infinite ease-in-out;
+}
+
+/* Estilos do Cronômetro Regressivo */
+.cronometro-box {
+    background: #f8f9fa;
+    border: 1px dashed var(--azul-ia-vibrante);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 15px 0;
+}
+
+.cronometro-label {
+    display: block;
+    font-size: 0.85rem;
+    color: #555;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.tempo-item {
+    background: var(--azul-ia-profundo);
+    color: var(--branco);
+    padding: 6px 10px;
+    border-radius: 5px;
+    min-width: 50px;
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.tempo-item span {
+    display: block;
+    font-size: 1.1rem;
+    color: var(--azul-ia-vibrante);
+    font-weight: bold;
+}
+
+.tempo-item small {
+    display: block;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: #ccc;
 }
 
 .popup-actions {
@@ -402,10 +461,429 @@ footer {
     color: var(--cinza-escuro);
 }
 
+/* ==========================================
+   SISTEMA DE AGENDAMENTO (STEPPER E CALENDÁRIO)
+   ========================================== */
+.escondido {
+    display: none !important;
+}
+
+.stepper-card {
+    background: var(--azul-ia-profundo);
+    border: 2px solid var(--azul-ia-vibrante);
+    border-radius: 10px;
+    padding: 22px 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 20px rgba(0, 31, 63, 0.2);
+}
+
+.stepper-track {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.stepper-track::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    left: 10%;
+    right: 10%;
+    border-top: 2px dashed rgba(255, 255, 255, 0.35);
+    z-index: 1;
+}
+
+.step-item {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.step-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--cinza-escuro);
+    color: #bbb;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.step-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    color: #ccc;
+}
+
+.step-item.ativo .step-circle {
+    background: var(--azul-ia-vibrante);
+    color: var(--azul-ia-profundo);
+    border-color: var(--branco);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.8);
+    transform: scale(1.08);
+}
+
+.step-item.ativo .step-label {
+    color: var(--azul-ia-vibrante);
+    font-weight: bold;
+}
+
+.step-item.concluido .step-circle {
+    background: var(--verde-sereno);
+    color: var(--branco);
+    border-color: var(--verde-sereno);
+}
+
+.step-item.concluido .step-label {
+    color: var(--branco);
+}
+
+.etapa-painel {
+    text-align: left;
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.etapa-painel:hover {
+    transform: none;
+}
+
+.etapa-painel h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--azul-ia-profundo);
+    margin-bottom: 6px;
+}
+
+.subtitulo-etapa {
+    color: #555;
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+}
+
+.etapa-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.opcoes-tipo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 15px;
+}
+
+.tipo-card-btn {
+    background: var(--branco);
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tipo-card-btn:hover {
+    border-color: var(--azul-ia-vibrante);
+    box-shadow: 0 6px 16px rgba(0, 212, 255, 0.2);
+    transform: translateY(-3px);
+}
+
+.tipo-card-titulo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    color: var(--azul-ia-profundo);
+    font-weight: bold;
+}
+
+.tipo-card-desc {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.datas-status-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.data-status-badge {
+    font-size: 0.78rem;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.data-status-badge.livre {
+    background: #dff0d8;
+    color: #2b542c;
+    border: 1px solid var(--verde-sereno);
+}
+
+.data-status-badge.parcial {
+    background: rgba(0, 212, 255, 0.2);
+    color: var(--azul-ia-profundo);
+    border: 1px solid var(--azul-ia-vibrante);
+}
+
+.data-status-badge.bloqueada {
+    background: #f2dede;
+    color: #a94442;
+    border: 1px solid #ebccd1;
+    text-decoration: line-through;
+}
+
+.calendario-container {
+    max-width: 480px;
+    margin: 15px auto 0;
+    background: var(--branco);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.calendario-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.calendario-header h4 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--azul-ia-profundo);
+    text-transform: capitalize;
+    font-size: 1.1rem;
+}
+
+.dias-semana, .grid-dias {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    text-align: center;
+}
+
+.dias-semana span {
+    font-weight: bold;
+    font-size: 0.85rem;
+    color: var(--azul-ia-profundo);
+    padding-bottom: 6px;
+}
+
+.dia-btn {
+    padding: 11px 4px;
+    border-radius: 6px;
+    border: 1px solid #d5d5d5;
+    background: #f5f5f5;
+    color: #999;
+    font-weight: bold;
+    cursor: not-allowed;
+    transition: all 0.2s ease;
+}
+
+.dia-btn.permitido {
+    background: var(--branco);
+    color: var(--azul-ia-profundo);
+    border: 2px solid var(--azul-ia-vibrante);
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 212, 255, 0.2);
+}
+
+.dia-btn.permitido:hover {
+    background: var(--verde-sereno);
+    color: var(--branco);
+    border-color: var(--verde-sereno);
+    transform: scale(1.05);
+}
+
+.dia-btn.selecionado {
+    background: var(--azul-ia-profundo);
+    color: var(--azul-ia-vibrante);
+    border-color: var(--azul-ia-vibrante);
+}
+
+.dia-btn.lotado {
+    background: #f2dede;
+    color: #a94442;
+    border-color: #ebccd1;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+.dia-vazio {
+    visibility: hidden;
+}
+
+.legenda-calendario {
+    display: flex;
+    gap: 15px;
+    margin-top: 18px;
+    font-size: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+.dot.disponivel {
+    background: var(--branco);
+    border: 2px solid var(--azul-ia-vibrante);
+}
+
+.dot.selecionado {
+    background: var(--azul-ia-profundo);
+    border: 2px solid var(--azul-ia-vibrante);
+}
+
+.dot.indisponivel {
+    background: #dcdcdc;
+    border: 1px solid #bbb;
+}
+
+.periodo-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    color: var(--azul-ia-profundo);
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #ddd;
+}
+
+.grid-horarios {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.slot-horario {
+    padding: 14px 10px;
+    border-radius: 6px;
+    border: 2px solid var(--azul-ia-vibrante);
+    background: var(--branco);
+    color: var(--azul-ia-profundo);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.slot-horario:hover:not(:disabled) {
+    background: var(--verde-sereno);
+    color: var(--branco);
+    border-color: var(--verde-sereno);
+    transform: translateY(-2px);
+}
+
+.slot-horario.ativo {
+    background: var(--azul-ia-profundo);
+    color: var(--azul-ia-vibrante);
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.45);
+}
+
+.slot-horario:disabled {
+    background: #f2dede;
+    color: #a94442;
+    border-color: #ebccd1;
+    cursor: not-allowed;
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.85rem;
+}
+
+.divisor-suave {
+    margin: 22px 0;
+    border: none;
+    border-top: 1px solid #d5d5d5;
+}
+
+.form-agendamento {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-agendamento h4 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.95rem;
+    color: var(--cinza-escuro);
+    margin-bottom: 4px;
+}
+
+.highlight-texto {
+    color: var(--azul-ia-profundo);
+    background: rgba(0, 212, 255, 0.22);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.form-agendamento input {
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.95rem;
+}
+
+.form-agendamento input:focus {
+    outline: none;
+    border-color: var(--azul-ia-vibrante);
+}
+
+.mensagem-feedback {
+    max-width: 780px;
+    margin: 20px auto 0;
+    padding: 14px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    display: none;
+}
+
+.mensagem-feedback.sucesso {
+    display: block;
+    background: #dff0d8;
+    color: #2b542c;
+    border: 1px solid var(--verde-sereno);
+}
+
 /* Responsividade para Telas Menores */
 @media(max-width: 768px) {
     .main-col, #sidebar { float: none; width: 100%; }
     .card-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 650px) {
+    .grid-horarios {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .step-label {
+        font-size: 0.72rem;
+    }
 }
 
 /* ==========================================
